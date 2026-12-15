@@ -9,7 +9,7 @@ The keyword for the search is `owi`.
 ## Installing
 
 Open the preferences of Dash, switch to `Downloads`, click `+` and enter the feed URL
-`https://raw.githubusercontent.com/pfefferle/dash-openwebicons/master/openwebicons.xml`.
+`https://raw.githubusercontent.com/pfefferle/dash-openwebicons/main/openwebicons.xml`.
 
 ## Build
 
@@ -23,7 +23,7 @@ The build uses the latest version of the [font](https://github.com/pfefferle/ope
 
 The "Release docset" workflow checks for a new version of the [OpenWeb Icons](https://github.com/pfefferle/openwebicons/releases) every week. If there is one, it builds the docset, creates the GitHub release with the same version and updates `openwebicons.xml`, so that Dash offers the update.
 
-To release a version by hand, run the workflow on the `master` branch. Without a version it uses the latest one. The docset always has the content of the latest version. On any other branch, the workflow only builds the docset and attaches it to the run.
+To release a version by hand, run the workflow on the `main` branch. Without a version it uses the latest one. The docset always has the content of the latest version. On any other branch, the workflow only builds the docset and attaches it to the run.
 
 ## Licenses
 
