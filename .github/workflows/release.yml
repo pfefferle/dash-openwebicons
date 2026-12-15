@@ -1,11 +1,13 @@
 name: Release docset
 
 on:
+  # Check for a new version of the OpenWeb Icons every week.
+  schedule:
+    - cron: '23 5 * * 1'
   workflow_dispatch:
     inputs:
       version:
-        description: 'New version, e.g. 1.0.0'
-        required: true
+        description: 'New version, e.g. 2.0.0 (default: the latest version of the OpenWeb Icons)'
         type: string
 
 permissions:
@@ -14,25 +16,48 @@ permissions:
 concurrency: release
 
 jobs:
-  release:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     env:
       VERSION: ${{ inputs.version }}
       GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v7
-
       - name: Check version
+        id: version
         run: |
+          if [ -z "$VERSION" ]; then
+            tags=$(git ls-remote --tags --refs https://github.com/pfefferle/openwebicons.git)
+            VERSION=$(printf '%s\n' "$tags" | sed -nE 's#.*refs/tags/([0-9]+\.[0-9]+\.[0-9]+)$#\1#p' | sort -V | tail -n 1)
+          fi
           if ! printf '%s' "$VERSION" | grep -qxE '[0-9]+\.[0-9]+\.[0-9]+'; then
-            echo "::error::The version has to look like 1.0.0"
+            echo "::error::The version has to look like 2.0.0"
             exit 1
           fi
-          if gh release view "v$VERSION" > /dev/null 2>&1; then
+          released=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name')
+          if printf '%s\n' "$released" | grep -qxF "v$VERSION"; then
+            if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+              echo "::notice::v$VERSION is already released, nothing to do"
+              exit 0
+            fi
             echo "::error::v$VERSION already exists"
             exit 1
           fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: check
+    if: needs.check.outputs.version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v7
         with:

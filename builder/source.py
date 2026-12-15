@@ -1,18 +1,30 @@
 """The cheat sheet of the OpenWeb Icons."""
 
-import json, re
+import json, re, subprocess
 from html import escape
 from urllib.parse import quote
-from .common import Page, cached, clone, read
+from .common import Page, cached, clone, read, retry
 
 DOCSET = 'openwebicons'
 TITLE = 'OpenWeb Icons'
+REPOSITORY = 'https://github.com/pfefferle/openwebicons.git'
 URL = 'https://pfefferle.dev/openwebicons/'
 FONTS = ['eot', 'svg', 'ttf', 'woff', 'woff2']
 
 
+def latest_version():
+    command = ['git', 'ls-remote', '--tags', '--refs', REPOSITORY]
+    output = retry(REPOSITORY, lambda: subprocess.run(command, check=True, timeout=60, capture_output=True, text=True).stdout)
+    versions = re.findall(r'refs/tags/(\d+\.\d+\.\d+)$', output, re.M)
+    if not versions:
+        raise SystemExit('no version found')
+    return max(versions, key=lambda version: [int(part) for part in version.split('.')])
+
+
 def download():
-    clone('https://github.com/pfefferle/openwebicons.git', 'openwebicons')
+    version = latest_version()
+    clone(REPOSITORY, 'openwebicons', options=['--branch', version])
+    print('OpenWeb Icons', version)
 
 
 def load():

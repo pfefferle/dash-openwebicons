@@ -17,11 +17,13 @@ The build needs git and Python 3 with the packages from `requirements.txt` (`$ p
 
 `$ ./build.py` downloads the icons to `cache`, generates `openwebicons.docset` and packs `openwebicons.tgz`. With `--cached` it uses the icons of the last download.
 
-New icons are added automatically.
+The build uses the latest version of the [font](https://github.com/pfefferle/openwebicons), new icons are added automatically.
 
 ## Release
 
-Run the "Release docset" workflow on the `master` branch and enter the new version. It builds the docset from the latest icons, creates the GitHub release and updates `openwebicons.xml`, so that Dash offers the update. On any other branch, the workflow only builds the docset and attaches it to the run.
+The "Release docset" workflow checks for a new version of the [OpenWeb Icons](https://github.com/pfefferle/openwebicons/releases) every week. If there is one, it builds the docset, creates the GitHub release with the same version and updates `openwebicons.xml`, so that Dash offers the update.
+
+To release a version by hand, run the workflow on the `master` branch. Without a version it uses the latest one. The docset always has the content of the latest version. On any other branch, the workflow only builds the docset and attaches it to the run.
 
 ## Licenses
 
