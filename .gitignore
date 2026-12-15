@@ -1,7 +1,5 @@
-/openwebicons
-/assets
-/node_modules
+cache
+openwebicons.docset
 openwebicons.tgz
-npm-debug.log
-package-lock.json
+__pycache__
 .DS_Store

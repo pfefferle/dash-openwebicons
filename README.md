@@ -1,38 +1,28 @@
 # dash-openwebicons
 
-dash-openwebicons is a docset for [Dash.app][] containing the latest [OpenWeb Icons] Cheatsheet.
+dash-openwebicons is a cheat sheet for [Dash](https://kapeli.com/dash) with all [OpenWeb Icons](https://pfefferle.dev/openwebicons/) and their CSS classes.
+
+The keyword for the search is `owi`.
 
 ![](screenshot.png)
 
 ## Installing
 
-Install by opening Dash.app preferences, switch to `Downloads`, click `+`, and enter the feed URL
+Open the preferences of Dash, switch to `Downloads`, click `+` and enter the feed URL
 `https://raw.githubusercontent.com/pfefferle/dash-openwebicons/master/openwebicons.xml`.
 
 ## Build
 
-To rebuild or update this docset run the following commands in the following order:
+The build needs git and Python 3 with the packages from `requirements.txt` (`$ pip install -r requirements.txt`).
 
-1. checkout the [OpenWeb Icons] font: `$ git clone git://github.com/pfefferle/openwebicons.git`
-1. install cheatset `$ sudo gem install cheatset`
-1. run `$ cheatset generate openwebicons.rb` to build new docset
-1. `$ sh pack.sh` to build the tgz file for a new release
+`$ ./build.py` downloads the icons to `cache`, generates `openwebicons.docset` and packs `openwebicons.tgz`. With `--cached` it uses the icons of the last download.
 
-or run the grunt task!
+New icons are added automatically.
 
-## Changelog
+## Release
 
-### 1.1.0
+Run the "Release docset" workflow on the `master` branch and enter the new version. It builds the docset from the latest icons, creates the GitHub release and updates `openwebicons.xml`, so that Dash offers the update. On any other branch, the workflow only builds the docset and attaches it to the run.
 
-* updated to version 1.4.0
+## Licenses
 
-### 1.0.0
-
-* initial version
-
-## Thanks
-
-[OpenWeb Icons]: https://pfefferle.github.io/openwebicons
-[Dash.app]: http://kapeli.com/dash
-[open an issue]: https://github.com/pfefferle/dash-openwebicons/issues
-[`pack.sh`]: https://github.com/pfefferle/dash-openwebicons/blob/master/pack.sh
+The icons and the font are published under the [SIL Open Font License 1.1](https://github.com/pfefferle/openwebicons/blob/main/LICENSE-OFL.txt).
